@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Recommendation System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3a6ea5;
+            --secondary-color: #f0f8ff;
+            --accent-color: #ff6b6b;
+            --text-color: #333;
+            --light-gray: #f8f9fa;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            background-color: #f5f7fa;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 15px;
+        }
+        
+        .app-header {
+            background: linear-gradient(135deg, var(--primary-color), #2c3e50);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .app-title {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .app-subtitle {
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .time-indicator {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 10px 15px;
+            margin-top: 15px;
+            display: inline-block;
+        }
+        
+        .time-indicator i {
+            margin-right: 8px;
+        }
+        
+        .filter-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+            border: none;
+            transition: transform 0.3s ease;
+        }
+        
+        .filter-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .filter-card-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            border-top-left-radius: var(--border-radius);
+            border-top-right-radius: var(--border-radius);
+            font-weight: 600;
+        }
+        
+        .filter-card-body {
+            padding: 20px;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-select, .form-control {
+            border-radius: var(--border-radius);
+            padding: 10px 15px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        
+        .form-select:focus, .form-control:focus {
+            box-shadow: 0 0 0 0.25rem rgba(58, 110, 165, 0.25);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            border-radius: var(--border-radius);
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2a5077;
+            border-color: #2a5077;
+            transform: translateY(-2px);
+        }
+        
+        .place-card {
+            border: none;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .place-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .place-card-header {
+            background: linear-gradient(135deg, var(--primary-color), #2c3e50);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 15px;
+        }
+        
+        .place-card-body {
+            padding: 20px;
+        }
+        
+        .place-card-footer {
+            background-color: var(--light-gray);
+            font-style: italic;
+            padding: 10px 15px;
+        }
+        
+        .place-info {
+            margin-bottom: 15px;
+        }
+        
+        .place-info-item {
+            display: flex;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+        
+        .place-info-icon {
+            color: var(--primary-color);
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .rating {
+            color: #ffaa2c;
+            font-weight: 600;
+        }
+        
+        .btn-view-details {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 8px 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-view-details:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .time-icon {
+            margin-right: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .app-title {
+                font-size: 2rem;
+            }
+            
+            .place-card {
+                margin-bottom: 20px;
+            }
+        }
+        
+        .loader {
+            display: none;
+            border: 5px solid var(--light-gray);
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .significance-text {
+            font-style: italic;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 10px;
+            margin-top: 10px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="app-header text-center">
+            <h1 class="app-title">Travel Recommendation System</h1>
+            <p class="app-subtitle">Discover amazing destinations tailored to your preferences</p>
+            <div class="time-indicator">
+                <i class="fas fa-clock time-icon"></i> Current time: <strong>{{ current_time.capitalize() }}</strong>
+            </div>
+        </div>
+
+        <div class="filter-card">
+            <div class="filter-card-header">
+                <i class="fas fa-sliders-h me-2"></i> Customize Your Recommendations
+            </div>
+            <div class="filter-card-body">
+                <form id="recommendationForm" method="post" action="/recommend">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label for="time_of_day" class="form-label">
+                                <i class="fas fa-sun me-1"></i> Time of Day
+                            </label>
+                            <select class="form-select" id="time_of_day" name="time_of_day">
+                                <option value="all" {% if current_time == 'all' %}selected{% endif %}>Anytime</option>
+                                <option value="morning" {% if current_time == 'morning' %}selected{% endif %}>Morning</option>
+                                <option value="afternoon" {% if current_time == 'afternoon' %}selected{% endif %}>Afternoon</option>
+                                <option value="evening" {% if current_time == 'evening' %}selected{% endif %}>Evening</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="zone" class="form-label">
+                                <i class="fas fa-map-marker-alt me-1"></i> Zone
+                            </label>
+                            <select class="form-select" id="zone" name="zone">
+                                <option value="">All Zones</option>
+                                {% for zone in zones %}
+                                <option value="{{ zone }}">{{ zone }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="state" class="form-label">
+                                <i class="fas fa-flag me-1"></i> State
+                            </label>
+                            <select class="form-select" id="state" name="state">
+                                <option value="">All States</option>
+                                {% for state in states %}
+                                <option value="{{ state }}">{{ state }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="type" class="form-label">
+                                <i class="fas fa-tag me-1"></i> Type
+                            </label>
+                            <select class="form-select" id="type" name="type">
+                                <option value="">All Types</option>
+                                {% for type in types %}
+                                <option value="{{ type }}">{{ type }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search me-2"></i> Get Recommendations
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="row" id="recommendationsContainer">
+            {% for place in recommendations %}
+            <div class="col-md-4 mb-4">
+                <div class="place-card">
+                    <div class="place-card-header">
+                        {{ place['Name'] }}
+                    </div>
+                    <div class="place-card-body">
+                        <h6 class="card-subtitle mb-3 text-muted">
+                            <i class="fas fa-map-pin me-2"></i>{{ place['City'] }}, {{ place['State'] }}
+                        </h6>
+                        
+                        <div class="place-info">
+                            <div class="place-info-item">
+                                <span class="place-info-icon"><i class="fas fa-tag"></i></span>
+                                <span>{{ place['Type'] }}</span>
+                            </div>
+                            
+                            <div class="place-info-item">
+                                <span class="place-info-icon"><i class="fas fa-star"></i></span>
+                                <span class="rating">{{ place['Google review rating'] }} <i class="fas fa-star" style="font-size: 0.8em;"></i></span>
+                            </div>
+                            
+                            <div class="place-info-item">
+                                <span class="place-info-icon"><i class="fas fa-clock"></i></span>
+                                <span>Best time: {{ place['Best Time to visit'] }}</span>
+                            </div>
+                            
+                            <div class="place-info-item">
+                                <span class="place-info-icon"><i class="fas fa-hourglass-half"></i></span>
+                                <span>{{ place['time needed to visit in hrs'] }} hours needed</span>
+                            </div>
+                            
+                            <div class="place-info-item">
+                                <span class="place-info-icon"><i class="fas fa-ticket-alt"></i></span>
+                                <span>Entry: ₹{{ place['Entrance Fee in INR'] }}</span>
+                            </div>
+                        </div>
+                        
+                        {% if place['Significance'] != 'Unknown' %}
+                        <div class="significance-text">
+                            {{ place['Significance'] }}
+                        </div>
+                        {% endif %}
+                        
+                        <div class="mt-3">
+                            <a href="{{ url_for('destination_details', id=place['index']) }}" class="btn btn-view-details w-100">
+                                <i class="fas fa-info-circle me-2"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                    <div class="place-card-footer text-muted">
+                        <i class="fas fa-history me-2"></i>
+                        <small>Established: {{ place['Establishment Year'] if place['Establishment Year'] != 'Unknown' else 'Historical' }}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

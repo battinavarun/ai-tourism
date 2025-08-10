@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ destination['Name'] }} - Details</title>
+    <!-- Bootstrap CSS first -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <!-- Custom CSS last (to override bootstrap if needed) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ destination['Name'] }}</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="card-title">{{ destination['Name'] }}</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <p><strong>Location:</strong> {{ destination['City'] }}, {{ destination['State'] }}</p>
+                                <p><strong>Zone:</strong> {{ destination['Zone'] }}</p>
+                                <p><strong>Type:</strong> {{ destination['Type'] }}</p>
+                                <p><strong>Establishment Year:</strong> {{ destination['Establishment Year'] }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Best Time to Visit:</strong> {{ destination['Best Time to visit'] }}</p>
+                                <p><strong>Time Needed:</strong> {{ destination['time needed to visit in hrs'] }} hours</p>
+                                <p><strong>Entrance Fee:</strong> ₹{{ destination['Entrance Fee in INR'] }}</p>
+                                <p><strong>Weekly Off:</strong> {{ destination['Weekly Off'] if destination['Weekly Off'] != 'None' else 'Open all days' }}</p>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <h5>Visitor Information</h5>
+                                <hr>
+                                <div class="visitor-info">
+                                    <p><strong>Google Rating:</strong> <span class="rating">{{ destination['Google review rating'] }} <i class="fas fa-star rating-star"></i></span> ({{ destination['Number of google review in lakhs'] }} lakh reviews)</p>
+                                    <p><strong>Significance:</strong> {{ destination['Significance'] }}</p>
+                                    <p><strong>DSLR Allowed:</strong> 
+                                        <span class="{{ 'text-success' if destination['DSLR Allowed'] == 'Yes' else 'text-danger' }}">
+                                            <i class="fas {{ 'fa-check-circle' if destination['DSLR Allowed'] == 'Yes' else 'fa-times-circle' }}"></i>
+                                            {{ 'Yes' if destination['DSLR Allowed'] == 'Yes' else 'No' }}
+                                        </span>
+                                    </p>
+                                    <p><strong>Airport Within 50km:</strong> 
+                                        <span class="{{ 'text-success' if destination['Airport with 50km Radius'] == 'Yes' else 'text-danger' }}">
+                                            <i class="fas {{ 'fa-check-circle' if destination['Airport with 50km Radius'] == 'Yes' else 'fa-times-circle' }}"></i>
+                                            {{ 'Yes' if destination['Airport with 50km Radius'] == 'Yes' else 'No' }}
+                                        </span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info pro-tip">
+                            <i class="fas fa-lightbulb tip-icon"></i>
+                            <p><strong>Pro Tip:</strong> {{ destination['Name'] }} is best visited during {{ destination['Best Time to visit'] }} when the weather is perfect and the crowds are manageable.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card sidebar-card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="card-title mb-0">Quick Info</h5>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong><i class="fas fa-tag info-icon"></i> Type:</strong> {{ destination['Type'] }}</li>
+                        <li class="list-group-item"><strong><i class="fas fa-star info-icon"></i> Rating:</strong> {{ destination['Google review rating'] }} <i class="fas fa-star rating-star"></i></li>
+                        <li class="list-group-item"><strong><i class="fas fa-ticket-alt info-icon"></i> Entry Fee:</strong> ₹{{ destination['Entrance Fee in INR'] }}</li>
+                        <li class="list-group-item"><strong><i class="fas fa-clock info-icon"></i> Time Required:</strong> {{ destination['time needed to visit in hrs'] }} hours</li>
+                        <li class="list-group-item"><strong><i class="fas fa-calendar-alt info-icon"></i> Best Visit Time:</strong> {{ destination['Best Time to visit'] }}</li>
+                    </ul>
+                    <div class="card-body">
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-primary w-100"><i class="fas fa-arrow-left me-2"></i> Back to Recommendations</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
